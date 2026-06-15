@@ -1,0 +1,18 @@
+spring:
+    application:
+        name: getawayspring
+
+    cloud:
+        gateway:
+            server:
+                webflux:
+                    routes:
+                        - id: ms-mascotas
+                          uri: http://localhost:8090
+                          predicates:
+                              - Path=/api/v1/mascotas,/api/v1/mascotas/**
+                        #   filters:
+                        #       - StripPrefix=2
+
+server:
+    port: 8080
